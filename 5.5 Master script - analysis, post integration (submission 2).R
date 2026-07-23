@@ -1,4 +1,4 @@
-setwd("~")
+setwd("your/directory")
 library(Seurat)
 library(ggplot2)
 library(clustree)
@@ -8,7 +8,7 @@ library(cowplot)
 library(dplyr)
 library(showtext)
 library(tibble)
-seurat_obj = readRDS("~/seurat_integrated_annotated.rds")
+seurat_obj = readRDS("your/directory/seurat_integrated_annotated.rds")
 Idents(seurat_obj) <- seurat_obj@meta.data$custom_label
 
 ### Figure 2A, B and C - UMAPs split by condition
@@ -38,6 +38,7 @@ for (ident in idents) {
 
 
 ### Figure 2D - DotPlot of all annotated clusters
+Idents(seurat_obj) <- seurat_obj@meta.data$custom_label
 genes = c("dpn", "mira", "CycE", "klu", "ham", "opa", "sprt", "edl", "grh",
           "Pex7", "cas", "tap", "dap", "Hey", "elav", "jim", "fne", "CadN", "nSyb", "brp",
           "VGlut", "Gad1", "dimm", "Crz", "Ace", "ChAT", "VAChT", "Ddc", "Tbh",
@@ -480,7 +481,7 @@ p12 <- ggplot() +
 ggsave("umap_NBs.png", plot = p12, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-##Figure S3B NB marker genes
+##Figure S3B NB marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 NB_genes = c("grh", "insc", "dpn", "mira", "Mcm7", "Mcm3", "klu", "Cks30A", "CycE", "CycB3", "CycA", "geminin", "PCNA", "polo", "Pen", "wor", "ase", "stg", "dUTPase", "numb", "Syp", "Ran", "His3.3A")
 p13 = DotPlot(seurat_obj, features = NB_genes, dot.scale = 5, col.min = 0) +
@@ -525,7 +526,7 @@ p14 <- ggplot() +
 ggsave("umap_INPs.png", plot = p14, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure S3D - INP marker genes
+### Figure S3D - INP marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 INP_genes = c("ham", "erm", "opa", "mnd", "dpn", "klu", "CycE", "Mcm7", "edl", "hdly", "trn", "mamo", "Pen", "Galphai", "p23", "His3.3B")
 p15 = DotPlot(seurat_obj, features = INP_genes, dot.scale = 5, col.min = 0) +
@@ -570,7 +571,7 @@ p16 <- ggplot() +
 ggsave("umap_GMCs.png", plot = p16, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure S3F - GMC marker genes
+### Figure S3F - GMC marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 GMC_genes = c("mira", "edl", "sprt", "grh", "Pex7", "cas", "msb1l", "insb", "tap", "dap", "stg", "Cdk1", "Galphai", "N", "Phs", "Bacc")
 p17 = DotPlot(seurat_obj, features = GMC_genes, dot.scale = 5, col.min = 0) +
@@ -615,7 +616,7 @@ p18 <- ggplot() +
 ggsave("umap_new,immature neurons.png", plot = p18, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure S4B - newborn/immature neuron marker genes
+### Figure S4B - newborn/immature neuron marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 new_immature_genes = c("Hey", "elav", "fne", "CadN", "pros", "nSyb", "brp")
 p19 = DotPlot(seurat_obj, features = new_immature_genes, dot.scale = 5, col.min = 0) +
@@ -660,7 +661,7 @@ p20 <- ggplot() +
 ggsave("umap_mature neurons.png", plot = p20, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure S4D - mature neuron marker genes
+### Figure S4D - mature neuron marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 mature_genes = c("nSyb", "brp", "VGlut", "VAChT", "ChAT", "Ace", "Gad1", "VGAT", "Gat", "Vmat", "ple", "DAT", "Ddc", "Tbh", "Tdc2", "SerT", "dimm", "Crz", "CCAP", "Burs", "AstC")
 p21 = DotPlot(seurat_obj, features = mature_genes, dot.scale = 5, col.min = 0) +
@@ -705,7 +706,7 @@ p22 <- ggplot() +
 ggsave("umap_iroC neurons.png", plot = p22, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure s4F - iro-C marker genes
+### Figure s4F - iro-C marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 iro_genes = c("ara", "caup", "mirr")
 p23 = DotPlot(seurat_obj, features = iro_genes, dot.scale = 5, col.min = 0) +
@@ -750,7 +751,7 @@ p24 <- ggplot() +
 ggsave("umap_KCs.png", plot = p24, width = 6, height = 6, dpi = 300, bg = "white")
 
 
-### Figure S4H - kenyon cell marker genes
+### Figure S4H - kenyon cell marker genes DotPlot
 Idents(seurat_obj) = seurat_obj@meta.data$custom_label
 KC_genes = c("Rgk1", "jdp", "prt", "Dop1R1", "Dop1R2", "Dop2R", "Nep1", "sNPF", "Ac78C", "Fas2", "trio", "Pka-C1", "Pka-R1", "Pka-R2")
 p25 = DotPlot(seurat_obj, features = KC_genes, dot.scale = 5, col.min = 0) +
@@ -797,6 +798,7 @@ for (ident in idents) {
 
 ### Figure S5B+C - count of immature neurons elav+  - numbers generated in R, normalization to library size/NBs done in excel, graph made in Prism
 # Define inputs - elav+ immature neurons
+Idents(seurat_obj) <- "seurat_clusters"
 clusters_of_interest <- c("1", "2", "4", "8", "10", "18")
 gene_of_interest <- "elav"
 samples <- c("control", "mud", "nanobody")
@@ -972,6 +974,6 @@ seurat_obj <- AddModuleScore(seurat_obj, features = list(apop_genes), name = "ap
 p30 = VlnPlot(seurat_obj, features = "apop1", group.by = "orig.ident", pt.size = 0) + 
   scale_fill_manual(values = c(control = "#1c75bc", mud = "#F7941D", nanobody = "#008000")) +
   theme(legend.position = "none", axis.title = element_blank(), axis.text.x = element_blank(), axis.text.y = element_blank(), plot.title = element_blank())
-p$layers[[1]]$aes_params$linewidth <- 0.5
+p30$layers[[1]]$aes_params$linewidth <- 0.5
 ggsave("apop_violin.png", plot = p30, width = 2, height = 2, units = "in", dpi = 300)
 
